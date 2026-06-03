@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starstuff Savvy — Deep Space Interface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="cursor-trail" aria-hidden="true"></div>
+
+  <div class="cosmos-layers" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="aurora"></div>
+    <div class="space-grid-bg"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <div class="background-overlay" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-orbit" aria-hidden="true">
+        <span class="orbit-ring ring-1"></span>
+        <span class="orbit-ring ring-2"></span>
+        <span class="orbit-planet p1"></span>
+        <span class="orbit-planet p2"></span>
+      </div>
+      <p class="hero-badge">◈ DEEP SPACE INTERFACE v2.0 ◈</p>
+      <h1 class="logo"><span class="logo-text" id="typingLogo"></span><span class="cursor-blink">|</span></h1>
+      <p class="tagline">a glimpse into the cosmos</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span id="statStars">200</span><small>Billion Stars</small></div>
+        <div class="hero-stat-sep">·</div>
+        <div class="hero-stat"><span id="statGalaxies">2T</span><small>Galaxies Est.</small></div>
+        <div class="hero-stat-sep">·</div>
+        <div class="hero-stat"><span id="statAge">13.8B</span><small>Years Old</small></div>
+        <div class="hero-stat-sep">·</div>
+        <div class="hero-stat"><span id="statLight">~186k</span><small>mi/s Light</small></div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav-tabs" aria-label="Main sections">
+      <button class="nav-tab active" data-tab="home" onclick="switchTab('home',this)">Cosmic Atlas</button>
+      <button class="nav-tab" data-tab="planets" onclick="switchTab('planets',this)">Planets</button>
+      <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz',this)">Quiz</button>
+      <button class="nav-tab" data-tab="news" onclick="switchTab('news',this)">News</button>
+      <button class="nav-tab" data-tab="simulation" onclick="switchTab('simulation',this)">Simulations</button>
+      <button class="nav-tab" data-tab="scale" onclick="switchTab('scale',this)">Scale</button>
+      <button class="nav-tab" data-tab="events" onclick="switchTab('events',this)">Events</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="tab-content active" aria-label="Cosmic Atlas">
+      <div class="hero-banner">
+        <div class="hero-banner-glow" aria-hidden="true"></div>
+        <div class="hero-banner-scan" aria-hidden="true"></div>
+        <div class="hero-banner-content">
+          <span class="hero-label">◆ TODAY'S COSMIC OBJECT</span>
+          <h2 id="heroObjectName">Sagittarius A*</h2>
+          <p id="heroObjectDesc">The supermassive black hole at the centre of the Milky Way, 4 million solar masses compressed into a region smaller than our solar system.</p>
+          <button class="primary-btn" onclick="randomHeroObject()">Discover Another Object</button>
+        </div>
+      </div>
+
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">✦</span>
+        Cosmic Atlas
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="cosmic-grid" id="cosmicGrid" role="list"></div>
+    </section>
+
+    <!-- PLANETS -->
+    <section id="planets" class="tab-content" aria-label="Planet Comparison">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">◎</span>
+        Planetary Comparison Lab
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="comparison-card glass-card">
+        <div class="planet-selector" role="group" aria-label="Select planet">
+          <button class="planet-pill active" data-planet="Mercury" onclick="comparePlanet('Mercury',this)">Mercury</button>
+          <button class="planet-pill" data-planet="Venus" onclick="comparePlanet('Venus',this)">Venus</button>
+          <button class="planet-pill" data-planet="Mars" onclick="comparePlanet('Mars',this)">Mars</button>
+          <button class="planet-pill" data-planet="Jupiter" onclick="comparePlanet('Jupiter',this)">Jupiter</button>
+          <button class="planet-pill" data-planet="Saturn" onclick="comparePlanet('Saturn',this)">Saturn</button>
+          <button class="planet-pill" data-planet="Uranus" onclick="comparePlanet('Uranus',this)">Uranus</button>
+          <button class="planet-pill" data-planet="Neptune" onclick="comparePlanet('Neptune',this)">Neptune</button>
+          <button class="planet-pill pluto" data-planet="Pluto" onclick="comparePlanet('Pluto',this)">(Pluto)</button>
+        </div>
+        <div class="comparison-display" id="comparisonDisplay"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="tab-content" aria-label="Constellation Quiz">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">✧</span>
+        Constellation Quiz
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="quiz-card glass-card">
+        <div class="quiz-scoreboard" aria-live="polite">
+          <div class="score-box"><h3 id="scoreValue">0</h3><p>Score</p></div>
+          <div class="score-box"><h3 id="questionNumber">1</h3><p>Question</p></div>
+          <div class="score-box"><h3 id="streakValue">0</h3><p>Streak 🔥</p></div>
+        </div>
+        <div class="quiz-image" id="quizImage"></div>
+        <p class="quiz-question" id="quizQuestion"></p>
+        <div class="quiz-options" id="quizOptions" role="group" aria-label="Answer options"></div>
+        <div class="quiz-result" id="quizResult" aria-live="polite" aria-atomic="true"></div>
+        <button class="primary-btn quiz-next-btn" id="nextBtn" onclick="loadNextQuestion()" hidden>Next Question</button>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="tab-content" aria-label="Space News">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">◈</span>
+        Space News Feed
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="news-controls">
+        <input type="search" id="newsFilter" class="search-input" placeholder="Search cosmic news…">
+        <button class="primary-btn" onclick="loadNews()">Refresh</button>
+      </div>
+      <div class="news-grid" id="newsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- SIMULATIONS -->
+    <section id="simulation" class="tab-content" aria-label="Cosmic Simulations">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">⬡</span>
+        Cosmic Simulations
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="simulation-grid">
+        <div class="simulation-card glass-card">
+          <h2>Planetary Gravity</h2>
+          <label class="sim-label" for="earthWeight">Your Earth Weight (kg)</label>
+          <input type="number" id="earthWeight" class="form-input" value="70" min="1" step="0.1" oninput="calculateWeight()">
+          <div id="weightResults" aria-live="polite"></div>
+        </div>
+        <div class="simulation-card glass-card black-hole-card">
+          <div class="black-hole-vortex" aria-hidden="true"></div>
+          <h2>Black Hole Simulator</h2>
+          <label class="sim-label" for="blackHoleMass">Mass in Solar Masses (M☉)</label>
+          <input type="number" id="blackHoleMass" class="form-input" value="4" min="0.1" step="0.1" oninput="simulateBlackHole()">
+          <div id="blackHoleResults" aria-live="polite"></div>
+        </div>
+        <!-- Moon Phase Card -->
+        <div class="simulation-card glass-card moon-card">
+          <div class="moon-visual" id="moonVisual" aria-hidden="true"></div>
+          <h2>Tonight's Moon Phase</h2>
+          <div id="moonResults" aria-live="polite"></div>
+        </div>
+        <!-- Light Travel Time -->
+        <div class="simulation-card glass-card">
+          <h2>Light Travel Time</h2>
+          <label class="sim-label" for="lightDist">Distance (in Astronomical Units)</label>
+          <input type="number" id="lightDist" class="form-input" value="1" min="0.001" step="0.1" oninput="calculateLightTime()">
+          <div id="lightResults" aria-live="polite"></div>
+          <div class="au-presets">
+            <button class="preset-btn" onclick="setAU(1)">Earth-Sun</button>
+            <button class="preset-btn" onclick="setAU(0.00257)">Earth-Moon</button>
+            <button class="preset-btn" onclick="setAU(206265)">1 Light-Year</button>
+            <button class="preset-btn" onclick="setAU(268770)">Proxima Cen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCALE COMPARATOR (new) -->
+    <section id="scale" class="tab-content" aria-label="Cosmic Scale">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">◉</span>
+        Cosmic Size Comparator
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="glass-card scale-card">
+        <p class="scale-intro">Select any two cosmic objects to visualise their true size relationship.</p>
+        <div class="scale-selectors">
+          <div class="scale-select-wrap">
+            <label>Object A</label>
+            <select id="scaleA" class="form-input" onchange="updateScale()"></select>
+          </div>
+          <div class="scale-vs">VS</div>
+          <div class="scale-select-wrap">
+            <label>Object B</label>
+            <select id="scaleB" class="form-input" onchange="updateScale()"></select>
+          </div>
+        </div>
+        <div class="scale-visual" id="scaleVisual"></div>
+        <div class="scale-facts" id="scaleFacts"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS COUNTDOWN (new) -->
+    <section id="events" class="tab-content" aria-label="Space Events">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">⌛</span>
+        Upcoming Space Events
+        <span class="heading-line" aria-hidden="true"></span>
+      </h2>
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+  </div>
+
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <script src="script.js"></script>
+</body>
+</html>
